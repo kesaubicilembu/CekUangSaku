@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cek Uang Saku Mahasiswa</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --blue-950: #0b2545;
+      --blue-900: #13315c;
+      --blue-800: #1d4ed8;
+      --blue-700: #2563eb;
+      --blue-600: #3b82f6;
+      --blue-500: #60a5fa;
+      --blue-200: #bfdbfe;
+      --blue-100: #dbeafe;
+      --blue-50: #eff6ff;
+      --bg-page: #f0f6ff;
+      --card-bg: #ffffff;
+      --text-main: #0f172a;
+      --text-muted: #64748b;
+      --border: #dbeafe;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    body {
+      background: radial-gradient(circle at top left, #dbeafe 0%, #eff6ff 45%, #f8fafc 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+      padding: 24px 16px 48px;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+    }
+
+    .app-container {
+      width: 100%;
+      max-width: 960px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    /* Hero Banner */
+    .hero-card {
+      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 55%, #38bdf8 100%);
+      border-radius: 24px;
+      padding: 28px 32px;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      box-shadow: 0 20px 35px -12px rgba(37, 99, 235, 0.35);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-card::before {
+      content: "";
+      position: absolute;
+      width: 260px;
+      height: 260px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.08);
+      top: -90px;
+      right: -40px;
+      pointer-events: none;
+    }
+
+    .hero-card::after {
+      content: "";
+      position: absolute;
+      width: 160px;
+      height: 160px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.06);
+      bottom: -60px;
+      left: 35%;
+      pointer-events: none;
+    }
+
+    .hero-text {
+      max-width: 560px;
+      z-index: 1;
+    }
+
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(6px);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.3px;
+      margin-bottom: 12px;
+    }
+
+    .hero-text h1 {
+      font-size: 28px;
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 8px;
+    }
+
+    .hero-text p {
+      font-size: 14px;
+      line-height: 1.6;
+      color: #e0f2fe;
+    }
+
+    .hero-illustration {
+      flex-shrink: 0;
+      z-index: 1;
+      filter: drop-shadow(0 12px 18px rgba(15, 23, 42, 0.2));
+    }
+
+    /* Main Grid */
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 20px;
+    }
+
+    @media (max-width: 780px) {
+      .main-grid {
+        grid-template-columns: 1fr;
+      }
+      .hero-card {
+        flex-direction: column;
+        text-align: center;
+        padding: 24px 20px;
+      }
+      .hero-text h1 {
+        font-size: 23px;
+      }
+    }
+
+    .card {
+      background: var(--card-bg);
+      border-radius: 22px;
+      padding: 24px;
+      border: 1px solid var(--border);
+      box-shadow: 0 10px 28px -10px rgba(30, 58, 138, 0.08);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+    }
+
+    .card-title {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--blue-950);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .title-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--blue-50);
+      color: var(--blue-700);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Preset Chips */
+    .preset-box {
+      background: var(--blue-50);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 18px;
+    }
+
+    .preset-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--blue-900);
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .preset-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .preset-btn {
+      border: 1px solid var(--blue-200);
+      background: #ffffff;
+      color: var(--blue-800);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .preset-btn:hover {
+      background: var(--blue-700);
+      color: #ffffff;
+      border-color: var(--blue-700);
+    }
+
+    /* Form Inputs */
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-group label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #1e293b;
+      margin-bottom: 7px;
+    }
+
+    .input-wrapper {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .currency-prefix {
+      position: absolute;
+      left: 14px;
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--blue-700);
+      background: var(--blue-50);
+      padding: 4px 8px;
+      border-radius: 7px;
+      pointer-events: none;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 13px 14px 13px 54px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 14px;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text-main);
+      transition: all 0.2s ease;
+      background: #f8fafc;
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--blue-600);
+      background: #ffffff;
+      box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.15);
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .btn-primary {
+      flex: 1;
+      background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+      color: #ffffff;
+      border: none;
+      padding: 14px 18px;
+      border-radius: 14px;
+      font-size: 14.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 10px 20px -8px rgba(37, 99, 235, 0.55);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 14px 24px -8px rgba(37, 99, 235, 0.65);
+    }
+
+    .btn-secondary {
+      background: var(--blue-50);
+      color: var(--blue-800);
+      border: 1px solid var(--blue-200);
+      padding: 14px 16px;
+      border-radius: 14px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+
+    .btn-secondary:hover {
+      background: var(--blue-100);
+    }
+
+    /* Result Panel */
+    .result-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .status-banner {
+      border-radius: 18px;
+      padding: 20px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 18px;
+      transition: all 0.3s ease;
+      background: var(--blue-50);
+      border: 1.5px solid var(--blue-200);
+    }
+
+    .status-banner.hemat {
+      background: linear-gradient(135deg, #ecfdf5 0%, #eff6ff 100%);
+      border-color: #6ee7b7;
+    }
+
+    .status-banner.cukup {
+      background: linear-gradient(135deg, #eff6ff 0%, #e0f2fe 100%);
+      border-color: #7dd3fc;
+    }
+
+    .status-banner.tidak-cukup {
+      background: linear-gradient(135deg, #fff1f2 0%, #fef2f2 100%);
+      border-color: #fda4af;
+    }
+
+    .status-visual {
+      width: 68px;
+      height: 68px;
+      border-radius: 18px;
+      background: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 8px 16px -6px rgba(15, 23, 42, 0.1);
+    }
+
+    .status-info .badge {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+      background: var(--blue-100);
+      color: var(--blue-800);
+    }
+
+    .status-banner.hemat .badge {
+      background: #d1fae5;
+      color: #065f46;
+    }
+
+    .status-banner.cukup .badge {
+      background: #dbeafe;
+      color: #1e40af;
+    }
+
+    .status-banner.tidak-cukup .badge {
+      background: #ffe4e6;
+      color: #9f1239;
+    }
+
+    .status-info h2 {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--blue-950);
+      margin-bottom: 3px;
+    }
+
+    .status-info p {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    /* Metric Boxes */
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .metric-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 14px 16px;
+    }
+
+    .metric-box.highlight {
+      background: var(--blue-50);
+      border-color: var(--blue-200);
+    }
+
+    .metric-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .metric-value {
+      font-size: 19px;
+      font-weight: 800;
+      color: var(--blue-950);
+    }
+
+    .metric-value.negative {
+      color: #e11d48;
+    }
+
+    /* Allocation Bar */
+    .bar-section {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
+    }
+
+    .bar-header {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #334155;
+      margin-bottom: 8px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 12px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      display: flex;
+    }
+
+    .progress-makan {
+      height: 100%;
+      background: #2563eb;
+      transition: width 0.35s ease;
+    }
+
+    .progress-transport {
+      height: 100%;
+      background: #38bdf8;
+      transition: width 0.35s ease;
+    }
+
+    .bar-legend {
+      display: flex;
+      gap: 16px;
+      margin-top: 8px;
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    /* Guide Info */
+    .guide-box {
+      background: var(--blue-50);
+      border-radius: 14px;
+      padding: 13px 15px;
+      font-size: 12.5px;
+      color: var(--blue-900);
+      line-height: 1.55;
+    }
+
+    .guide-box strong {
+      display: block;
+      margin-bottom: 4px;
+      color: var(--blue-950);
+    }
+
+    .guide-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .guide-tag {
+      background: #ffffff;
+      border: 1px solid var(--blue-200);
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 11.5px;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-container">
+    <!-- Hero Header -->
+    <header class="hero-card">
+      <div class="hero-text">
+        <div class="hero-pill">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+          </svg>
+          Perencana Keuangan Harian
+        </div>
+        <h1>Cek Uang Saku Mahasiswa</h1>
+        <p>Hitung total pengeluaran makan dan transportasi harianmu dengan cepat, lalu lihat status kesehatan uang sakumu secara otomatis.</p>
+      </div>
+
+      <!-- Custom Blue Wallet & Coin Illustration -->
+      <div class="hero-illustration" aria-hidden="true">
+        <svg width="150" height="118" viewBox="0 0 180 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Floating Coins -->
+          <circle cx="142" cy="28" r="16" fill="#FACC15" stroke="#FEF08A" stroke-width="3"/>
+          <text x="142" y="33" text-anchor="middle" fill="#854D0E" font-size="13" font-weight="800">Rp</text>
+          <circle cx="112" cy="18" r="11" fill="#38BDF8" stroke="#E0F2FE" stroke-width="2.5"/>
+          <circle cx="158" cy="56" r="10" fill="#93C5FD" stroke="#DBEAFE" stroke-width="2"/>
+          <!-- Student Card inside Wallet -->
+          <rect x="34" y="24" width="84" height="52" rx="10" transform="rotate(-8 34 24)" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="2"/>
+          <rect x="44" y="34" width="22" height="16" rx="4" transform="rotate(-8 44 34)" fill="#3B82F6"/>
+          <line x1="72" y1="34" x2="104" y2="30" stroke="#93C5FD" stroke-width="3" stroke-linecap="round"/>
+          <line x1="74" y1="42" x2="98" y2="39" stroke="#BFDBFE" stroke-width="3" stroke-linecap="round"/>
+          <!-- Main Blue Wallet -->
+          <rect x="22" y="48" width="124" height="76" rx="18" fill="#0F294A"/>
+          <rect x="22" y="44" width="124" height="74" rx="18" fill="url(#walletGrad)" stroke="#93C5FD" stroke-width="2"/>
+          <!-- Wallet Strap -->
+          <rect x="114" y="68" width="38" height="26" rx="10" fill="#1D4ED8" stroke="#BFDBFE" stroke-width="2"/>
+          <circle cx="127" cy="81" r="5" fill="#FACC15"/>
+          <!-- Decorative Lines -->
+          <path d="M36 58H102" stroke="rgba(255,255,255,0.35)" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="6 6"/>
+          <defs>
+            <linearGradient id="walletGrad" x1="22" y1="44" x2="146" y2="118" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#3B82F6"/>
+              <stop offset="1" stop-color="#1E3A8A"/>
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-grid">
+      <!-- Input Card -->
+      <section class="card">
+        <div class="card-header">
+          <div class="card-title">
+            <span class="title-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <rect x="2" y="5" width="20" height="14" rx="3"/>
+                <path d="M16 12h.01"/>
+              </svg>
+            </span>
+            Masukkan Rincian Dana
+          </div>
+        </div>
+
+        <!-- Quick Presets -->
+        <div class="preset-box">
+          <span class="preset-label">Contoh Cepat (Klik untuk coba):</span>
+          <div class="preset-buttons">
+            <button type="button" class="preset-btn" onclick="isiContoh(50000, 20000, 10000)">Saku Rp50.000 (Hemat)</button>
+            <button type="button" class="preset-btn" onclick="isiContoh(50000, 30000, 10000)">Saku Rp50.000 (Cukup)</button>
+            <button type="button" class="preset-btn" onclick="isiContoh(30000, 20000, 15000)">Saku Rp30.000 (Kurang)</button>
+          </div>
+        </div>
+
+        <form id="pocketForm" onsubmit="event.preventDefault(); hitungUangSaku();">
+          <div class="form-group">
+            <label for="uangSaku">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2.2">
+                <path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/>
+                <path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/>
+              </svg>
+              Jumlah Uang Saku Hari Ini
+            </label>
+            <div class="input-wrapper">
+              <span class="currency-prefix">Rp</span>
+              <input type="text" id="uangSaku" class="form-control" inputmode="numeric" placeholder="50.000" value="50.000" oninput="formatInput(this)" required />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="biayaMakan">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2.2">
+                <path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/>
+                <path d="M7 2v20"/>
+                <path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/>
+              </svg>
+              Biaya Makan
+            </label>
+            <div class="input-wrapper">
+              <span class="currency-prefix">Rp</span>
+              <input type="text" id="biayaMakan" class="form-control" inputmode="numeric" placeholder="20.000" value="20.000" oninput="formatInput(this)" required />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="biayaTransport">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2.2">
+                <path d="M8 6v6"/><path d="M15 6v6"/><path d="M2 12h19.6"/>
+                <path d="M18 18h3s.5-1.7.8-2.8c.1-.4.2-.8.2-1.2 0-.4-.1-.8-.2-1.2l-1.4-5C20.1 6.8 19.1 6 18 6H4a2 2 0 0 0-2 2v10h3"/>
+                <circle cx="7" cy="18" r="2"/><path d="M9 18h5"/><circle cx="16" cy="18" r="2"/>
+              </svg>
+              Biaya Transportasi
+            </label>
+            <div class="input-wrapper">
+              <span class="currency-prefix">Rp</span>
+              <input type="text" id="biayaTransport" class="form-control" inputmode="numeric" placeholder="10.000" value="10.000" oninput="formatInput(this)" required />
+            </div>
+          </div>
+
+          <div class="btn-row">
+            <button type="submit" class="btn-primary">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+                <path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+              </svg>
+              Cek Status Uang Saku
+            </button>
+            <button type="button" class="btn-secondary" onclick="resetForm()">Reset</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Result Card -->
+      <section class="card result-card">
+        <div>
+          <div class="card-header">
+            <div class="card-title">
+              <span class="title-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/>
+                </svg>
+              </span>
+              Ringkasan & Status Keuangan
+            </div>
+          </div>
+
+          <!-- Status Banner -->
+          <div id="statusBanner" class="status-banner hemat">
+            <div id="statusVisual" class="status-visual"></div>
+            <div class="status-info">
+              <span id="statusBadge" class="badge">Kondisi Ideal</span>
+              <h2 id="statusTitle">Hemat</h2>
+              <p id="statusDesc">Sisa uang sakumu masih Rp20.000 atau lebih. Cocok untuk ditabung!</p>
+            </div>
+          </div>
+
+          <!-- Metric Cards -->
+          <div class="metrics-grid">
+            <div class="metric-box">
+              <div class="metric-label">Total Pengeluaran</div>
+              <div id="totalPengeluaranVal" class="metric-value">Rp30.000</div>
+            </div>
+            <div class="metric-box highlight">
+              <div class="metric-label">Sisa Uang Saku</div>
+              <div id="sisaUangVal" class="metric-value">Rp20.000</div>
+            </div>
+          </div>
+
+          <!-- Visual Bar -->
+          <div class="bar-section">
+            <div class="bar-header">
+              <span>Proporsi Pengeluaran</span>
+              <span id="persenTerpakai">60% terpakai</span>
+            </div>
+            <div class="progress-track">
+              <div id="barMakan" class="progress-makan" style="width: 40%;"></div>
+              <div id="barTransport" class="progress-transport" style="width: 20%;"></div>
+            </div>
+            <div class="bar-legend">
+              <span class="legend-item"><i class="dot" style="background:#2563eb;"></i> Makan (<span id="pctMakan">40%</span>)</span>
+              <span class="legend-item"><i class="dot" style="background:#38bdf8;"></i> Transportasi (<span id="pctTransport">20%</span>)</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Category Criteria -->
+        <div class="guide-box">
+          <strong>Acuan Kategori Status:</strong>
+          <div class="guide-list">
+            <span class="guide-tag">Hemat: Sisa &ge; Rp20.000</span>
+            <span class="guide-tag">Cukup: Sisa Rp1 &ndash; Rp19.999</span>
+            <span class="guide-tag">Tidak Cukup: Sisa &le; Rp0</span>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const svgHemat = `
+      <svg width="46" height="46" viewBox="0 0 64 64" fill="none">
+        <circle cx="32" cy="32" r="28" fill="#D1FAE5"/>
+        <path d="M20 35C20 27 26 22 34 22C42 22 47 27 47 34C47 40 42 45 34 45H25C22 45 20 41 20 35Z" fill="#10B981"/>
+        <circle cx="39" cy="30" r="2" fill="#064E3B"/>
+        <rect x="29" y="19" width="9" height="3.5" rx="1.5" fill="#047857"/>
+        <circle cx="33.5" cy="14" r="4.5" fill="#FACC15" stroke="#F59E0B" stroke-width="1.5"/>
+      </svg>
+    `;
+
+    const svgCukup = `
+      <svg width="46" height="46" viewBox="0 0 64 64" fill="none">
+        <circle cx="32" cy="32" r="28" fill="#DBEAFE"/>
+        <rect x="18" y="24" width="28" height="20" rx="6" fill="#2563EB"/>
+        <circle cx="32" cy="34" r="5" fill="#93C5FD"/>
+        <path d="M26 20L32 14L38 20" stroke="#1D4ED8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    `;
+
+    const svgTidakCukup = `
+      <svg width="46" height="46" viewBox="0 0 64 64" fill="none">
+        <circle cx="32" cy="32" r="28" fill="#FFE4E6"/>
+        <path d="M32 17L48 45H16L32 17Z" fill="#F43F5E"/>
+        <rect x="30.5" y="27" width="3" height="9" rx="1.5" fill="#FFFFFF"/>
+        <circle cx="32" cy="40" r="1.8" fill="#FFFFFF"/>
+      </svg>
+    `;
+
+    function parseRupiah(str) {
+      const cleaned = String(str).replace(/[^0-9]/g, '');
+      return cleaned ? parseInt(cleaned, 10) : 0;
+    }
+
+    function formatRupiah(num) {
+      const isNegative = num < 0;
+      const absVal = Math.abs(num);
+      const formatted = absVal.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+      return (isNegative ? '-Rp' : 'Rp') + formatted;
+    }
+
+    function formatInput(el) {
+      const raw = el.value.replace(/[^0-9]/g, '');
+      if (!raw) {
+        el.value = '';
+        return;
+      }
+      el.value = parseInt(raw, 10).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+    }
+
+    function isiContoh(saku, makan, transport) {
+      document.getElementById('uangSaku').value = saku.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+      document.getElementById('biayaMakan').value = makan.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+      document.getElementById('biayaTransport').value = transport.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+      hitungUangSaku();
+    }
+
+    function resetForm() {
+      document.getElementById('uangSaku').value = '';
+      document.getElementById('biayaMakan').value = '';
+      document.getElementById('biayaTransport').value = '';
+      hitungUangSaku();
+    }
+
+    function hitungUangSaku() {
+      const uangSaku = parseRupiah(document.getElementById('uangSaku').value);
+      const biayaMakan = parseRupiah(document.getElementById('biayaMakan').value);
+      const biayaTransport = parseRupiah(document.getElementById('biayaTransport').value);
+
+      const totalPengeluaran = biayaMakan + biayaTransport;
+      const sisaUang = uangSaku - totalPengeluaran;
+
+      document.getElementById('totalPengeluaranVal').textContent = formatRupiah(totalPengeluaran);
+      const sisaEl = document.getElementById('sisaUangVal');
+      sisaEl.textContent = formatRupiah(sisaUang);
+      if (sisaUang < 0) {
+        sisaEl.classList.add('negative');
+      } else {
+        sisaEl.classList.remove('negative');
+      }
+
+      const banner = document.getElementById('statusBanner');
+      const visual = document.getElementById('statusVisual');
+      const badge = document.getElementById('statusBadge');
+      const title = document.getElementById('statusTitle');
+      const desc = document.getElementById('statusDesc');
+
+      banner.classList.remove('hemat', 'cukup', 'tidak-cukup');
+
+      if (sisaUang >= 20000) {
+        banner.classList.add('hemat');
+        visual.innerHTML = svgHemat;
+        badge.textContent = 'Kondisi Ideal';
+        title.textContent = 'Hemat';
+        desc.textContent = 'Sisa uang sakumu masih Rp20.000 atau lebih. Pengeluaranmu sangat terkendali dan sisa dana bisa ditabung.';
+      } else if (sisaUang > 0) {
+        banner.classList.add('cukup');
+        visual.innerHTML = svgCukup;
+        badge.textContent = 'Kondisi Seimbang';
+        title.textContent = 'Cukup';
+        desc.textContent = 'Uang sakumu masih mencukupi kebutuhan hari ini dengan sisa di bawah Rp20.000. Tetap bijak jajan ya!';
+      } else {
+        banner.classList.add('tidak-cukup');
+        visual.innerHTML = svgTidakCukup;
+        badge.textContent = 'Perlu Penyesuaian';
+        title.textContent = 'Tidak Cukup';
+        desc.textContent = 'Total pengeluaranmu menyamai atau melebihi uang saku hari ini. Coba kurangi biaya makan atau transportasi.';
+      }
+
+      // Update bar
+      let pctMakan = 0;
+      let pctTransport = 0;
+      let pctTotal = 0;
+
+      if (uangSaku > 0) {
+        pctTotal = Math.round((totalPengeluaran / uangSaku) * 100);
+        const rawMakan = (biayaMakan / uangSaku) * 100;
+        const rawTransport = (biayaTransport / uangSaku) * 100;
+        pctMakan = Math.round(rawMakan);
+        pctTransport = Math.round(rawTransport);
+
+        const scale = (rawMakan + rawTransport) > 100 ? 100 / (rawMakan + rawTransport) : 1;
+        document.getElementById('barMakan').style.width = Math.min(100, rawMakan * scale) + '%';
+        document.getElementById('barTransport').style.width = Math.min(100, rawTransport * scale) + '%';
+      } else {
+        document.getElementById('barMakan').style.width = '0%';
+        document.getElementById('barTransport').style.width = '0%';
+      }
+
+      document.getElementById('persenTerpakai').textContent = pctTotal + '% terpakai';
+      document.getElementById('pctMakan').textContent = pctMakan + '%';
+      document.getElementById('pctTransport').textContent = pctTransport + '%';
+    }
+
+    // Initialize default view
+    hitungUangSaku();
+  </script>
+</body>
+</html>
